@@ -1,16 +1,16 @@
-// DDL - Create Table
+-- DDL - Create Table
 
 CREATE TABLE TABLE_1_MA (
     PERSON VARCHAR,
     TOASTIES_CONSUMED INT
 );
 
-// View Table
+-- View Table
 
 SELECT *
 FROM TABLE_1_MA;
 
-// DML - Inserting rows into a table
+-- DML - Inserting rows into a table
 
 INSERT INTO TABLE_1_MA VALUES
     ('Maria A', 150)
@@ -20,7 +20,7 @@ INSERT INTO TABLE_1_MA VALUES
     ,('Nika P', 11)
     ,('Kainan H', 6);
 
-// DDL - Creating a table with a select statement
+-- DDL - Creating a table with a select statement
 
 CREATE TABLE TOP_3_MA AS (
 SELECT *
@@ -28,30 +28,30 @@ FROM TABLE_1_MA
 QUALIFY RANK() OVER (ORDER BY TOASTIES_CONSUMED DESC) <=3
 );
 
-// DDL - Renaming a table
+-- DDL - Renaming a table
 
 ALTER TABLE TOP_3_MA RENAME TO TOP_RANKED_MA;
 
-// DDL - Renaming a column
+-- DDL - Renaming a column
 
 ALTER TABLE TOP_RANKED_MA RENAME COLUMN PERSON TO NAME;
 
-// DDL - Dropping a table
+-- DDL - Dropping a table
 
 DROP TABLE TOP_RANKED_MA;
 
-// DDL - Adding a column
+-- DDL - Adding a column
 
 ALTER TABLE TABLE_1_MA
 ADD COLUMN COHORT INT
 DEFAULT 59;
 
-// View table
+-- View table
 
 SELECT *
 FROM TABLE_1_MA;
 
-// DDL & DML - Adding columns and updating values
+-- DDL & DML - Adding columns and updating values
 
 ALTER TABLE TABLE_1_MA
 ADD COLUMN FIRST_NAME VARCHAR;
@@ -65,21 +65,21 @@ ADD COLUMN LAST_NAME VARCHAR;
 UPDATE TABLE_1_MA
 SET LAST_NAME = SPLIT_PART(PERSON, ' ',2);
 
-// DML - Deleting values
+-- DML - Deleting values
 
 DELETE
 FROM TABLE_1_MA
 WHERE LENGTH(FIRST_NAME) > 6
 
-// DML - Truncating table
+-- DML - Truncating table
 
 TRUNCATE TABLE_1_MA;
 
-// View table
+-- View table
 
 SELECT * 
 FROM TABLE_1_MA;
 
-// DDL - Dropping a table
+-- DDL - Dropping a table
 
 DROP TABLE TABLE_1_MA;
