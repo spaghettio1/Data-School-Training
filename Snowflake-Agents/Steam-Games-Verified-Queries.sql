@@ -1,9 +1,9 @@
-// How many games are in the data set?
+-- How many games are in the data set?
 
 SELECT COUNT(DISTINCT TITLE)
 FROM GAMES;
 
-// Which genre had the highest average review score in 2024?
+-- Which genre had the highest average review score in 2024?
 
 SELECT PRIMARY_GENRE
        ,AVG(REVIEW_SCORE_PCT) AS AVG_REVIEW_SCORE
@@ -13,7 +13,7 @@ GROUP BY PRIMARY_GENRE
 ORDER BY AVG_REVIEW_SCORE DESC
 LIMIT 1;
 
-// Which Action games tagged Multiplayer had the most positive reviews in 2023?
+-- Which Action games tagged Multiplayer had the most positive reviews in 2023?
 
 SELECT G.TITLE 
        ,G.PRIMARY_GENRE
@@ -27,7 +27,7 @@ GROUP BY g.title, G.PRIMARY_GENRE, GT.TAG, g.positive_reviews
 ORDER BY G.POSITIVE_REVIEWS DESC
 LIMIT 1;
 
-// Which publisher released the most games with a review score of at least 90% in 2024?
+-- Which publisher released the most games with a review score of at least 90% in 2024?
 
 SELECT PUBLISHER
        ,COUNT(DISTINCT GAME_ID) AS COUNT_OF_GAMES
@@ -37,7 +37,7 @@ GROUP BY PUBLISHER
 ORDER BY COUNT_OF_GAMES DESC
 LIMIT 1;
 
-// Which Multiplayer-tagged game released in 2024 had the highest review score, among games with at least 1,000 total reviews?
+-- Which Multiplayer-tagged game released in 2024 had the highest review score, among games with at least 1,000 total reviews?
 
 SELECT G.TITLE
         ,G.REVIEW_SCORE_PCT
@@ -50,7 +50,7 @@ GROUP BY TITLE, REVIEW_SCORE_PCT, REVIEW_COUNT
 ORDER BY G.REVIEW_SCORE_PCT DESC
 LIMIT 1;
 
-// Which game tagged ‘Racing’ released in 2024 had the highest review score, among games with at least 1,000 total reviews? 
+-- Which game tagged ‘Racing’ released in 2024 had the highest review score, among games with at least 1,000 total reviews? 
 
 SELECT G.TITLE
         ,G.REVIEW_SCORE_PCT
