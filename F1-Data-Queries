@@ -1,0 +1,96 @@
+// Find fastest ever lap time for all drivers 
+
+SELECT 
+    D.DRIVERID
+    ,FORENAME || ' ' || SURNAME
+    ,R.POSITIONORDER
+    ,R.TIME
+    ,R.FASTESTLAPTIME
+FROM TIL_PLAYGROUND.F1.RESULTS AS R
+LEFT JOIN TIL_PLAYGROUND.F1.DRIVERS AS D;
+
+
+// Find details about the 2021 Monaco Grand Prix
+
+SELECT *
+FROM TIL_PLAYGROUND.F1.RACES
+WHERE NAME LIKE 'Monaco%'
+and year = 2021;
+
+
+// List of Drivers + Fastest Lap Speed in Monaco in 2021  Compared to the Fastest Lap Speed of All Time
+ 
+SELECT FORENAME || ' ' || SURNAME AS Driver
+    ,RA.NAME AS RACE
+    ,RA.DATE
+    ,RE.FASTESTLAPSPEED
+    ,(SELECT 
+        MAX(RE.FASTESTLAPSPEED)
+    FROM RACES RA
+        INNER JOIN RESULTS RE
+            ON RA.RACEID = RE.RACEID
+    WHERE NAME LIKE 'Monaco%')  AS FASTESTALLTIME
+FROM RACES RA
+    INNER JOIN RESULTS RE
+        ON RA.RACEID = RE.RACEID
+    INNER JOIN DRIVERS D
+        ON D.DRIVERID = RE.DRIVERID
+WHERE NAME LIKE 'Monaco%'
+AND RA.YEAR = 2021
+ORDER BY FASTESTLAPSPEED DESC NULLS LAST;
+
+// Find how many times each driver has won a race in the Monaco Grand Prix
+
+SELECT FORENAME || ' ' || SURNAME AS Driver
+    ,COUNT(DRIVER)
+FROM RACES RA
+        INNER JOIN RESULTS RE
+            ON RA.RACEID = RE.RACEID
+        INNER JOIN DRIVERS D
+            ON D.DRIVERID = RE.DRIVERID
+WHERE NAME LIKE 'Monaco%'
+AND POSITION = 1
+GROUP BY DRIVER;
+
+// Find the names of all British constructors
+
+SELECT NAME
+FROM CONSTRUCTORS
+WHERE NATIONALITY = 'British';
+
+// Find the most recent Grand Prix in the database, and how many days have passed since the date of the race
+
+SELECT DATEDIFF(DAY, MAX(DATE), current_date) AS MOST_RECENT
+    ,NAME
+FROM RACES
+GROUP BY ALL
+ORDER BY MOST_RECENT ASC
+LIMIT 1;
+
+// Count the number of British races
+
+SELECT COUNT(NAME)
+FROM RACES
+WHERE NAME LIKE 'British%';
+
+// Count the number of times each DNF reason occurred
+
+SELECT STATUS
+    ,COUNT(STATUS)
+FROM RESULTS AS R
+    INNER JOIN STATUS AS S
+    ON R.STATUSID = S.STATUSID
+WHERE STATUS != 'Finished'
+GROUP BY STATUS;
+
+// Find how many times Lando Norris has won a Grand Prix
+
+SELECT 
+    FORENAME || ' ' || SURNAME AS DRIVER
+    ,COUNT(RES.RACEID)
+FROM RESULTS AS RES
+    INNER JOIN DRIVERS AS D
+    ON RES.DRIVERID = D.DRIVERID
+WHERE DRIVER = 'Lando Norris'
+AND RANK = 1
+GROUP BY DRIVER;
